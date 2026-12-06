@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1565c0">
 <link rel="icon" href="data:,">
-<title>二等無人航空機操縦士 学科 問題集（テスト版）</title>
+<title>ドローン学科 解き直し版（試作）</title>
 <style>
 /* ===== 差し替えエリア：テーマ色 =====
    アクセントカラーを変えるときは、下の変数だけ書き換えれば全体に反映されます。 */
@@ -217,6 +217,36 @@ header .test-badge{color:#fff;background:#ef6c00;border-color:#ffcc80;flex:none}
 .ref-tags span.both{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8}
 .ref-tags span.warn{background:#fff3e0;color:#e65100;border-color:#ffb74d}
 .ref-note{font-size:12px;color:#666;margin:12px 0 0;line-height:1.5}
+
+.retry-main{font-size:19px;font-weight:700;min-height:58px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.retry-badge{display:inline-block;font-size:12px;font-weight:700;color:#1565c0;background:#e3f2fd;border:1px solid #90caf9;border-radius:999px;padding:1px 9px}
+.retry-kind{font-size:12px;color:#666;margin:2px 0 6px}
+.retry-card{border-top:4px solid #1565c0}
+.retry-res{font-size:14px;margin:8px 0;padding:8px 10px;border-radius:8px;background:#f3f6fb}
+.tf-orig{font-size:13px;color:#555;background:#f5f5f5;border-radius:8px;padding:8px 10px;margin:8px 0}
+.tf-stmt{font-size:18px;line-height:1.6;font-weight:700;border:2px solid #1565c0;border-radius:10px;padding:14px;margin:10px 0;background:#fff}
+.tf-ask{font-size:14px;margin:6px 0}
+.tf-btns{display:flex;gap:10px;margin:8px 0}
+.tf-btns button{flex:1;min-height:84px;font-size:34px;line-height:1.1;font-weight:700;border-radius:12px;border:2px solid #1565c0;background:#fff;color:#1565c0;cursor:pointer}
+.tf-btns button small{display:block;font-size:13px;font-weight:400}
+.tf-btns button.correct{background:#e3f2fd;border-color:#1565c0}
+.tf-btns button.wrong{background:#ffebee;border-color:#c62828;color:#c62828}
+.tf-btns button.dim{opacity:.55}
+.rset-freq{display:flex;gap:6px;margin:6px 0}
+.rset-freq label{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid #1565c0;border-radius:10px;font-size:14px;color:#1565c0;background:#fff;cursor:pointer;text-align:center}
+.rset-freq input{position:absolute;opacity:0;pointer-events:none}
+.rset-freq label.on{background:#1565c0;color:#fff;font-weight:700}
+.rset-freq.off{opacity:.45;pointer-events:none}
+.rstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.rstat div{background:var(--accent-soft);border-radius:10px;padding:8px;font-size:13px}.rstat b{display:block;font-size:24px;color:var(--accent)}
+.attrib{font-size:11px;color:#666;line-height:1.6;margin:8px 4px 16px;word-break:break-all}
+#adOverlay{position:fixed;inset:0;z-index:99999;background:#0b1a30;color:#fff;display:flex;align-items:center;justify-content:center;padding:16px}
+#adOverlay .ad-box{width:100%;max-width:420px;text-align:center}
+#adOverlay .ad-cm{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.2em;background:#fff;color:#0d1b2a;border-radius:6px;padding:2px 12px;margin-bottom:12px}
+#adOverlay .ad-slot{height:300px;border:3px dashed #90caf9;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.06)}
+#adOverlay .ad-slot b{font-size:22px}#adOverlay .ad-slot span{font-size:13px;color:#b0bec5}
+#adOverlay .ad-count{font-size:18px;margin:14px 0 6px;min-height:28px}
+#adOverlay .btn{max-width:300px;margin:6px auto}
 </style>
 <script>
 /* パスワード解除の先読み（画面のちらつき防止）。
@@ -224,7 +254,7 @@ header .test-badge{color:#fff;background:#ef6c00;border-color:#ffcc80;flex:none}
    パスワードなしで公開するときは、どちらも空文字のまま。 */
 window.APP_BOOT = {
   passwordHash: "5ff9d7e9e62a5eb1a1a3b51041c288143c6afffeac25ad7e2b61b0b753110d5b",
-  pwKey: "drone_pw_ok"
+  pwKey: "drone_retry_pw_ok"
 };
 (function(){try{
   var c=window.APP_BOOT||{};
@@ -236,7 +266,7 @@ window.APP_BOOT = {
 <body>
 <div id="pwgate" role="dialog" aria-labelledby="pwtitle" aria-modal="true">
 <div class="pwbox">
-<h1 id="pwtitle">二等無人航空機操縦士 学科 問題集<span class="test-badge">テスト版</span></h1>
+<h1 id="pwtitle">ドローン学科 解き直し版<span class="test-badge">試作</span></h1>
 <p>パスワードを入れてください</p>
 <form id="pwform" autocomplete="off">
 <input id="pwinput" type="password" inputmode="text" autocomplete="off" aria-label="パスワード" autofocus>
@@ -245,7 +275,7 @@ window.APP_BOOT = {
 </form>
 </div>
 </div>
-<header><h1 id="htitle">二等無人航空機操縦士 学科 問題集 <span class="test-badge">テスト版</span></h1><button id="homeBtn" class="hidden" onclick="goHome(true)">ホーム</button></header>
+<header><h1 id="htitle">ドローン学科 解き直し版 <span class="test-badge">試作</span></h1><button id="homeBtn" class="hidden" onclick="goHome(true)">ホーム</button></header>
 <main id="app"></main>
 <script>
 
@@ -254,17 +284,17 @@ window.APP_BOOT = {
  * 新しい問題集を作るときは、まずここを資格名に合わせて書き換えてください。
  * ============================================================ */
 const APP_CONFIG = {
- "title": "二等無人航空機操縦士 学科 問題集",
- "pwTitle": "二等無人航空機操縦士 学科 問題集",
- "pageTitle": "二等無人航空機操縦士 学科 問題集（テスト版）",
- "testBadge": "テスト版",
- "versionLabel": "v1.0（旧アプリ v12.8 の221問を移植）",
- "changelogTitle": "このアプリについて",
- "changelog": "以前の二等学科アプリ（v12.8・221問）の問題・選択肢・正解をそのまま、緑の安全管理士アプリと同じ型に載せ替えました。解説には教則第5版の章・ページと、関係する航空法の条文を入れています。",
+ "title": "ドローン学科 解き直し版",
+ "pwTitle": "ドローン学科 解き直し版",
+ "pageTitle": "ドローン学科 解き直し版（試作）",
+ "testBadge": "試作",
+ "versionLabel": "v0.1 試作（二等学科 221問・解き直し機能つき）",
+ "changelogTitle": "このアプリについて・出典",
+ "changelog": "二等学科アプリ（221問）に、「解き直し」の機能を足した試作版です。間違えて解説を読んだあと「もう一度解く」を押すと、広告（今は仮の画面）をはさんで、同じ問題を形を変えてもう一度出します。広告の画面は仮のもので、実際の広告は入っていません。<br><br>出典：「無人航空機の飛行の安全に関する教則（第5版）」（国土交通省）（<a href=\"https://www.mlit.go.jp/common/002010810.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.mlit.go.jp/common/002010810.pdf</a>）、PDL1.0（<a href=\"https://www.digital.go.jp/resources/open_data/public_data_license_v1.0\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.digital.go.jp/resources/open_data/public_data_license_v1.0</a>）を加工して作成。本アプリの問題・選択肢・解説・ヒントは、この教則をもとに作成者が作成・編集したものです。国土交通省が作成・監修したものではなく、国の公式な問題でもありません。<br>利用条件：国土交通省ウェブサイトのコンテンツ（<a href=\"https://www.mlit.go.jp/link.html\" target=\"_blank\" rel=\"noopener noreferrer\">リンク・著作権・免責事項</a>）は、出典を書けば商用利用もできます。",
  "storageKeys": {
-  "quiz": "drone_quiz_v1",
-  "pwOk": "drone_pw_ok",
-  "introClosed": "drone_intro_closed"
+  "quiz": "drone_retry_v1",
+  "pwOk": "drone_retry_pw_ok",
+  "introClosed": "drone_retry_intro_closed"
  },
  "passwordHash": "5ff9d7e9e62a5eb1a1a3b51041c288143c6afffeac25ad7e2b61b0b753110d5b",
  "examCount": 50,
@@ -275,7 +305,9 @@ const APP_CONFIG = {
  "showIntro": true,
  "introTitle": "はじめに",
  "introItems": [
-  "二等無人航空機操縦士の学科試験向けの問題集です（全221問・三択）。問題と答えの根拠は、国土交通省「無人航空機の飛行の安全に関する教則（第5版）」です。",
+  "【解き直し】間違えたあと、解説を読んで「もう一度解く」を押すと、広告（仮の画面・5秒）のあとに同じ問題が出ます。選択肢の並びが変わる／○×になる／そのまま、のどれかです。",
+  "解き直しの広告は2回に1回が初期設定です。回数の変更や、解き直し機能のオン・オフは、ホームの「解き直し設定」でできます。",
+  "二等無人航空機操縦士の学科試験向けの問題集です（全221問・三択。試作版）。問題と答えの根拠は、国土交通省「無人航空機の飛行の安全に関する教則（第5版）」です。",
   "答えると、解説・ポイント（覚え方）・根拠（教則の章とページ、関係する航空法の条文）が出ます。答える前にはヒントや印は出ません。",
   "模擬試験は本番と同じ50問。経過時間と合格目安（80%）が分かります。解説は採点後にまとめて見られます。",
   "途中でやめても大丈夫。「中断して保存」かホームに戻ると、次に開いたとき「続きから再開」できます。",
@@ -5005,7 +5037,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){r
 var store=load(); store.wrong=store.wrong||{}; store.stats=store.stats||{}; store.exams=store.exams||[]; store.sel=store.sel||CHAPTERS.map(c=>c.no); if(store.shuffle===undefined)store.shuffle=true; if(store.shuffleChoices===undefined)store.shuffleChoices=true; store.flagged=store.flagged||{}; store.mastered=store.mastered||{}; store.history=store.history||{}; if(!Array.isArray(store.lastSessionIds))store.lastSessionIds=[]; if(!store.lastSessionIds.length&&store.session&&Array.isArray(store.session.list))store.lastSessionIds=store.session.list.map(it=>it&&it.id).filter(Boolean);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 const byId={};QUESTIONS.forEach(q=>byId[q.id]=q);
-migrateStats();migrateHistory();
+migrateStats();migrateHistory();initRetry();
 const app=document.getElementById('app');
 var LET=['a','b','c','d'];
 /** その問題にある選択肢キー（三択なら a〜c）。 */
@@ -5258,6 +5290,7 @@ function goHome(confirmLeave){
     h+=`<div class="card resume" id="resumeBox"><h2>続きから再開</h2><p>「${esc(ss.title||'学習')}」の途中（${ss.answered||0}問回答済み、${pos} / ${n}問目）が保存されています。閉じても、同じ場所・同じ選択肢の並びから再開できます。</p><button class="btn" id="btnResume" onclick="resumeSession()">続きから再開</button><button class="btn sec" id="btnStartOver" onclick="if(confirm('保存した途中経過を破棄しますか？')){sessionClear();goHome();}">最初から</button></div>`;
   }
   h+=`<div class="card" id="statsBox"><h2>学習状況</h2><div class="stat"><div><b>${seen}/${QUESTIONS.length}</b>解いた問題</div><div><b>${seen?Math.round(okN/seen*100):0}%</b>直近正答率</div><div><b>${wrongN}</b>要復習</div></div><button class="btn sec" id="btnAnalysis" onclick="showAnalysis()">分析を見る</button><button class="btn sec" id="btnManage" onclick="showManage()">問題の管理（覚えた${masteredIds().length}問）</button><button class="btn sec" id="btnHistTop" onclick="showManage('top')">特によく間違えている問題${topMissedItems().length?`（${topMissedItems().length}問）`:''}</button></div>`;
+  h+=retryStatsCard(true)+retrySettingsCard();
   h+=`<div class="card"><h2>章を選択</h2><div class="row"><button class="btn sec" onclick="selAll(true)">全て選択</button><button class="btn sec" onclick="selAll(false)">全て解除</button></div><div class="chlist">`;
   CHAPTERS.forEach(c=>{const st=chStats(c.no);h+=`<label><input type="checkbox" class="chk" value="${c.no}" ${store.sel.includes(c.no)?'checked':''} onchange="updSel()"><span>${c.no}. ${esc(c.name)}</span><span class="meta">${st.ok}/${c.count}正解</span></label>`;});
   h+=`</div><button class="btn" id="startBtn" onclick="startPractice()">選択した章を学習する（<span id="selN"></span>問）</button>`;
@@ -5286,13 +5319,14 @@ function goHome(confirmLeave){
     h+=`<div class="card"><details><summary><b>${esc(APP_CONFIG.changelogTitle||'更新内容')}</b></summary><p class="small" style="margin-top:8px">${APP_CONFIG.changelog}</p></details></div>`;
   }
   if(APP_CONFIG.versionLabel)h+=`<div class="ver">${esc(APP_CONFIG.versionLabel)}</div>`;
+  h+=`<div class="attrib" id="attribBox">${ATTRIBUTION_HTML}</div>`;
   app.innerHTML=h;updSel();window.scrollTo(0,0);
   const intro=document.getElementById('introDetails');
   if(intro)intro.addEventListener('toggle',()=>{try{if(intro.open)localStorage.removeItem(introKey);else localStorage.setItem(introKey,'1');}catch(e){}});
 }
 function selAll(v){document.querySelectorAll('.chk').forEach(c=>c.checked=v);updSel();}
 function updSel(){store.sel=[...document.querySelectorAll('.chk')].filter(c=>c.checked).map(c=>+c.value);save();const n=QUESTIONS.filter(q=>store.sel.includes(q.chapter)&&!isMastered(q.id)).length;document.getElementById('selN').textContent=n;document.getElementById('startBtn').disabled=!n;}
-function resetAll(){if(confirm('学習記録・間違えた問題・模擬試験結果・途中保存をすべて消去しますか？')){store.wrong={};store.stats={};store.exams=[];store.flagged={};store.lastSessionIds=[];store.mastered={};store.history={};sessionClear();goHome();}}
+function resetAll(){if(confirm('学習記録・間違えた問題・模擬試験結果・途中保存をすべて消去しますか？')){store.wrong={};store.stats={};store.exams=[];store.flagged={};store.lastSessionIds=[];store.mastered={};store.history={};store.rstats={};store.rcfg.adCount=0;sessionClear();goHome();}}
 function begin(list,mode,title,opts){
   if(mode!=='exam'&&!(opts&&opts.includeMastered))list=list.filter(q=>!isMastered(q.id));
   if(!list.length){alert(mode==='exam'?'対象の問題がありません':'もう覚えた問題を除くと、出題する問題がありません。「問題の管理」から戻すことができます。');return;}
@@ -5607,7 +5641,7 @@ function showAnalysis(sort){
       return x.c.no-y.c.no;
     });
   }
-  let h=`<div id="analysisView"><div class="card"><h2>分析</h2><p class="small an-note">記録はこのスマホのブラウザの中だけに保存されます。ほかの人や作った人には見えません。</p><p class="small an-note">解いた回数と間違えた回数は、この端末に残っている記録から集計しています。最後に解いた日時は、この版より前の記録にはないことがあります。間違えた記録は正解や「もう覚えた」でも消えず、「問題の管理」で見られます。</p><button class="btn sec" id="anHistTop" onclick="showManage('top')">特によく間違えている問題を見る</button></div>`;
+  let h=`<div id="analysisView">`+retryStatsCard()+`<div class="card"><h2>分析</h2><p class="small an-note">記録はこのスマホのブラウザの中だけに保存されます。ほかの人や作った人には見えません。</p><p class="small an-note">解いた回数と間違えた回数は、この端末に残っている記録から集計しています。最後に解いた日時は、この版より前の記録にはないことがあります。間違えた記録は正解や「もう覚えた」でも消えず、「問題の管理」で見られます。</p><button class="btn sec" id="anHistTop" onclick="showManage('top')">特によく間違えている問題を見る</button></div>`;
   h+=`<div class="card" id="anChapters"><h2>章ごとの成績</h2><div class="an-sort row"><button class="btn${anSort==='ch'?'':' sec'}" id="anSortCh" onclick="showAnalysis('ch')">章の順</button><button class="btn${anSort==='pct'?'':' sec'}" id="anSortPct" onclick="showAnalysis('pct')">正答率が低い順</button></div>`;
   shown.forEach(({c,a})=>{
     const isWeak=weak.has(c.no);
@@ -5660,6 +5694,7 @@ function startMissedTop(){
   discardAnd(()=>begin(list,'wrong','よく間違える問題'));
 }
 function render(){
+  if(S.list[S.i].retry&&S.list[S.i].retry.show){renderRetry();return;}
   const it=S.list[S.i],q=it.q,n=S.list.length;
   const showMark=!!(it.picked&&S.mode!=='exam');
   const fmtQ=showMark?fmt:fmtStem;
@@ -5682,11 +5717,12 @@ function render(){
     if(ok){h+=`<label class="flag-lab" id="flagBox"><input type="checkbox" id="flagReview" ${store.flagged&&store.flagged[q.id]?'checked':''} onchange="toggleFlag('${esc(q.id)}',this.checked)">復習問題に追加（自信なし・まぐれ）</label>`;
     h+=`<label class="flag-lab mast-lab" id="masterBox"><input type="checkbox" id="flagMastered" ${isMastered(q.id)?'checked':''} onchange="toggleMastered('${esc(q.id)}',this.checked)">もう覚えた（学習から外す）</label>`;}
     if(q.explanation||q.hint)h+=explWithHint(q, it.order);
+    h+=retryOrigBlock(it);
   }
   h+=`<div class="row">`;
   if(S.i>0)h+=`<button class="btn sec" onclick="move(-1)">← 前へ</button>`;
-  if(S.i<n-1)h+=`<button class="btn${(!it.picked&&S.mode!=='exam')?' sec':''}" onclick="move(1)">${it.picked||S.mode==='exam'?'次へ →':'スキップ →'}</button>`;
-  else h+=`<button class="btn" onclick="finish()">${S.mode==='exam'?'採点する':'結果を見る'}</button>`;
+  if(S.i<n-1)h+=`<button class="btn${((!it.picked&&S.mode!=='exam')||retryPending(it))?' sec':''}" onclick="move(1)">${it.picked||S.mode==='exam'?'次へ →':'スキップ →'}</button>`;
+  else h+=`<button class="btn${retryPending(it)?' sec':''}" onclick="finish()">${S.mode==='exam'?'採点する':'結果を見る'}</button>`;
   h+=`</div><button class="btn pause" id="btnPause" onclick="pauseAndSave()">中断して保存</button></div>`;
   app.innerHTML=h;
   if(S.mode==='exam'){clearInterval(window._tm);const f=()=>{const e=document.getElementById('tm');if(!e)return;const s=Math.floor((Date.now()-S.start)/1000);e.textContent='経過時間 '+Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒'+(APP_CONFIG.examTimeMin?'（目安 '+APP_CONFIG.examTimeMin+'分）':'');};f();window._tm=setInterval(f,1000);}
@@ -5699,6 +5735,212 @@ function pick(k){
   const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function move(d){S.i=Math.max(0,Math.min(S.list.length-1,S.i+d));sessionSave();render();window.scrollTo(0,0);}
+/* =====================================================================
+ * 解き直し（CM挿入）機能：ここから
+ *  流れ：間違える → 解説を読む → 「もう一度解く」 → 広告（今は仮）→ 形を変えて再出題 → 結果を記録
+ * ===================================================================== */
+const ATTRIBUTION_HTML = "出典：「無人航空機の飛行の安全に関する教則（第5版）」（国土交通省）（<a href=\"https://www.mlit.go.jp/common/002010810.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.mlit.go.jp/common/002010810.pdf</a>）、PDL1.0（<a href=\"https://www.digital.go.jp/resources/open_data/public_data_license_v1.0\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.digital.go.jp/resources/open_data/public_data_license_v1.0</a>）を加工して作成。本アプリの問題・選択肢・解説・ヒントは、この教則をもとに作成者が作成・編集したものです。国土交通省が作成・監修したものではなく、国の公式な問題でもありません。";
+const AD_SECONDS = 5;
+
+function initRetry(){
+  store.rstats=store.rstats||{};
+  const c=store.rcfg=store.rcfg||{};
+  if(c.on===undefined)c.on=true;
+  if([1,2,3].indexOf(c.freq)<0)c.freq=2;
+  c.adCount=c.adCount||0;
+}
+
+/** ===== 広告の差し込み口（ここだけ差し替えれば本物の広告になる） =====
+ * 今は「広告枠（試作中・仮）」の画面を AD_SECONDS 秒出して、閉じるボタンを出すだけ。
+ * 本番では、この関数の中身を次のどちらかに置き換える。呼び出し側（startRetry）は変えなくてよい。
+ *   ・Androidアプリ版：AdMob のインタースティシャル広告を表示し、閉じたとき（または読み込み失敗時）に onDone() を呼ぶ
+ *   ・Web版：AdSense / Google Ad Manager の全画面（ベイル・インタースティシャル）。Web版は掲載ポリシーが厳しいので要確認
+ * 約束：onDone は広告が閉じた／表示できなかったときに必ず1回だけ呼ぶ。 */
+function showAd(onDone){
+  if(document.getElementById('adOverlay'))return;
+  let left=AD_SECONDS,fin=false;
+  const ov=document.createElement('div');ov.id='adOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="ad-box"><div class="ad-cm">CM</div><div class="ad-slot" id="adSlot"><b>広告枠（試作中・仮）</b><span>ここに広告が入ります（今は仮の画面です）</span></div><div class="ad-count" id="adCount"></div><button class="btn" id="adClose" disabled></button></div>';
+  document.body.appendChild(ov);
+  const cnt=ov.querySelector('#adCount'),btn=ov.querySelector('#adClose');
+  const upd=()=>{if(left>0){cnt.textContent='あと '+left+' 秒で閉じられます';btn.textContent='閉じる（あと'+left+'秒）';btn.disabled=true;}else{cnt.textContent='広告はここまで。閉じると解き直しが始まります。';btn.textContent='閉じて解き直しへ ▶';btn.disabled=false;}};
+  upd();
+  const tm=setInterval(()=>{left--;upd();if(left<=0)clearInterval(tm);},1000);
+  btn.onclick=()=>{if(fin||left>0)return;fin=true;clearInterval(tm);ov.remove();try{onDone&&onDone();}catch(e){console.error(e);}};
+}
+
+/* ---------- ○×にできる問題の判定（確実なものだけ） ----------
+ * 設問が「正しいもの／合致するもの／含まれるもの」を選ぶ形 → 答えの選択肢が真、ほかは偽
+ * 設問が「誤っているもの／含まれないもの／該当しないもの」を選ぶ形 → 答えの選択肢が偽、ほかは真
+ * 「最も適切」「適切なもの」「望ましい」「避けるべき」など、他の選択肢の真偽を断言できない形は○×にしない。
+ * 設問は「正しいもの」の形に直して表示する（誤っている→正しい、含まれない→含まれる、該当しない→該当する）。 */
+const _tfMemo={};
+function tfInfo(q){
+  if(!q)return null;
+  if(Object.prototype.hasOwnProperty.call(_tfMemo,q.id))return _tfMemo[q.id];
+  let r=null;
+  const st=stripMarkup(q.question||'');
+  const keys=keysOf(q);
+  const NEG=/(誤っている|含まれない|該当しない)もの/, POS=/(正しい|合致する|含まれる)(もの|組合せ)/;
+  if(/選びなさい/.test(st)&&!/最も/.test(st)&&keys.length>=2&&q.choices&&q.choices[q.answer]!=null){
+    const neg=NEG.test(st),pos=POS.test(st);
+    if(neg!==pos){
+      r={neg:neg,stem:neg?st.replace('誤っている','正しい').replace('含まれない','含まれる').replace('該当しない','該当する'):st};
+    }
+  }
+  _tfMemo[q.id]=r;return r;
+}
+function tfSupported(q){return !!tfInfo(q);}
+
+/** 解き直しの形をランダムに決める。same=同じ問題そのまま 15% / tf=○× 40%（対応問題のみ）/ shuffle=選択肢の並べ替え 残り */
+function chooseRetryType(q,rnd){
+  if(rnd===undefined)rnd=Math.random();
+  if(rnd<0.15)return 'same';
+  if(tfSupported(q)&&rnd<0.55)return 'tf';
+  return 'shuffle';
+}
+function makeRetry(q,origOrder,force){
+  let type=force||window.RETRY_FORCE||chooseRetryType(q);
+  if(type==='tf'&&!tfSupported(q))type='shuffle';
+  const r={type:type,show:true,ph:'ask',picked:null,ok:null,order:keysOf(q)};
+  if(type==='shuffle')r.order=shuffle(keysOf(q));
+  else if(type==='same')r.order=(origOrder||keysOf(q)).slice();
+  else{
+    const info=tfInfo(q),others=keysOf(q).filter(k=>k!==q.answer);
+    const wantTrue=Math.random()<0.5;
+    // 真の記述：設問が「誤り」型なら答え以外、「正しい」型なら答え。偽の記述はその反対。
+    const trueKeys=info.neg?others:[q.answer],falseKeys=info.neg?[q.answer]:others;
+    const pool=wantTrue?trueKeys:falseKeys;
+    r.tfKey=pool[Math.floor(Math.random()*pool.length)];
+    r.truth=wantTrue;
+  }
+  return r;
+}
+function retryPending(it){
+  return !!(it&&S&&S.mode!=='exam'&&it.picked&&it.picked!==it.q.answer&&store.rcfg.on&&!(it.retry&&it.retry.ph==='done'));
+}
+function retryKindLabel(t){return t==='tf'?'○×にして出題':t==='shuffle'?'選択肢の並びを変えて出題':'同じ問題をもう一度';}
+function retryOrigBlock(it){
+  if(S.mode==='exam')return '';
+  const r=it.retry;
+  if(r&&r.ph==='done')return `<div class="retry-res" id="retryResOrig">解き直し（${retryKindLabel(r.type)}）：${r.ok?'⭕ 正解':'❌ 不正解'}</div>`;
+  if(retryPending(it))return `<button class="btn retry-main" id="btnRetry" onclick="startRetry()">🔁 もう一度解く</button><p class="small" id="retryHint">解説を読んだら押してください。広告（今は仮の画面）のあと、同じ問題を形を変えて出します。</p>`;
+  return '';
+}
+/** 「もう一度解く」：広告が出る回なら showAd、そうでなければすぐ再出題。 */
+function startRetry(){
+  const it=S.list[S.i];
+  if(!retryPending(it))return;
+  const c=store.rcfg;c.adCount=(c.adCount||0)+1;save();
+  const due=(c.adCount%c.freq)===0;
+  const go=()=>{it.retry=makeRetry(it.q,it.order);render();window.scrollTo(0,0);};
+  if(due)showAd(go);else go();
+}
+function retryCancel(){const it=S.list[S.i];if(it.retry&&it.retry.ph==='ask')delete it.retry;render();window.scrollTo(0,0);}
+function retryBack(){const it=S.list[S.i];if(it.retry)it.retry.show=false;render();window.scrollTo(0,0);}
+function recordRetry(q,type,ok){
+  const s=store.rstats[q.id]||{n:0,ok:0,t:{}};
+  s.n++;if(ok)s.ok++;s.last=ok;s.lastAt=Date.now();
+  const t=s.t[type]||[0,0];t[0]++;if(ok)t[1]++;s.t[type]=t;
+  store.rstats[q.id]=s;
+  if(!ok){
+    // 解き直しでもう一度間違えた → 要復習に戻す（「覚えた」も外す）
+    store.wrong[q.id]=(store.wrong[q.id]||0)+1;
+    if(store.mastered)delete store.mastered[q.id];
+    const st=store.stats[q.id];if(st){st.last=false;st.retryMiss=(st.retryMiss||0)+1;}
+  }
+  save();
+}
+function pickRetry(k){
+  const it=S.list[S.i],r=it.retry;if(!r||r.ph!=='ask'||r.type==='tf')return;
+  r.picked=k;r.ok=(k===it.q.answer);r.ph='done';recordRetry(it.q,r.type,r.ok);render();
+  const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function pickRetryTF(v){
+  const it=S.list[S.i],r=it.retry;if(!r||r.ph!=='ask'||r.type!=='tf')return;
+  r.picked=v?'o':'x';r.ok=(v===r.truth);r.ph='done';recordRetry(it.q,'tf',r.ok);render();
+  const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderRetry(){
+  const it=S.list[S.i],q=it.q,r=it.retry,n=S.list.length,done=r.ph==='done';
+  const fmtQ=done?fmt:fmtStem;
+  let h=`<div class="card retry-card${done?'':' pre-answer'}" id="retryCard" data-type="${r.type}"><div class="qmeta"><span>${esc(S.title)}　${S.i+1} / ${n}</span><span class="retry-badge" id="retryBadge">解き直し</span></div>`;
+  h+=`<div class="retry-kind" id="retryKind">${retryKindLabel(r.type)}</div>`;
+  h+=`<div class="bar"><div style="width:${(S.i)/n*100}%"></div></div>`;
+  h+=`<div class="qmeta"><span>第${q.chapter}章 ${esc(q.chapter_name)}</span><span>問題 ${esc(q.id)}${pageLabel(q)}</span></div>`;
+  if(r.type==='tf'){
+    const info=tfInfo(q);
+    h+=`<div class="tf-orig" id="tfOrig">もとの設問（「正しいもの」の形に直しています）<br>${fmtStem(info.stem)}</div>`;
+    h+=`<div class="tf-ask">次の記述だけを見て、<b>正しいか誤りか</b>を答えてください。</div>`;
+    h+=`<div class="tf-stmt" id="tfStmt">${fmtStem(q.choices[r.tfKey])}</div>`;
+    const cls=v=>done?(v===r.truth?' correct':((r.picked==='o')===v?' wrong':' dim')):'';
+    h+=`<div class="tf-btns"><button id="tfO" class="${cls(true).trim()}" ${done?'disabled':''} onclick="pickRetryTF(true)">○<small>正しい</small></button><button id="tfX" class="${cls(false).trim()}" ${done?'disabled':''} onclick="pickRetryTF(false)">×<small>誤り</small></button></div>`;
+    if(done){
+      h+=`<div class="fb ${r.ok?'ok':'ng'}" id="retryFb">${r.ok?'⭕ 正解！':'❌ 不正解'}　この記述は ${r.truth?'正しい（○）':'誤り（×）'} です</div>`;
+      h+=`<p class="small">もとの設問の答え：${fmt(q.choices[q.answer]||'')}</p>`;
+    }
+  }else{
+    h+=`<div class="qtext">${fmtQ(q.question)}</div>`;
+    r.order.forEach((k,idx)=>{
+      let cls='choice';
+      if(done){if(k===q.answer)cls+=' correct';else if(k===r.picked)cls+=' wrong';else cls+=' dim';}
+      h+=`<button class="${cls}" ${done?'disabled':''} onclick="pickRetry('${k}')"><span class="lt">${LET[idx]}</span><span>${fmtQ(q.choices[k])}</span></button>`;
+    });
+    if(done)h+=`<div class="fb ${r.ok?'ok':'ng'}" id="retryFb">${r.ok?'⭕ 正解！':'❌ 不正解'}　正解：${dispLetter(r.order,q.answer)}. ${fmt(q.choices[q.answer]||'')}</div>`;
+  }
+  if(done){
+    if(!r.ok)h+=`<div class="retry-res" id="retryMiss">もう一度まちがえたので、「間違えた問題」の復習リストに戻しました。</div>`;
+    if(q.explanation||q.hint)h+=explWithHint(q,r.type==='tf'?keysOf(q):r.order);
+    h+=`<div class="row">`;
+    if(S.i<n-1)h+=`<button class="btn" id="retryNext" onclick="move(1)">次へ →</button>`;
+    else h+=`<button class="btn" id="retryNext" onclick="finish()">結果を見る</button>`;
+    h+=`</div><button class="btn sec" id="retryBackBtn" onclick="retryBack()">もとの解説にもどる</button>`;
+  }else{
+    h+=`<button class="btn sec" id="retryCancel" onclick="retryCancel()">解き直しをやめる</button>`;
+  }
+  h+=`<button class="btn pause" id="btnPause" onclick="pauseAndSave()">中断して保存</button></div>`;
+  app.innerHTML=h;
+}
+function retrySessionLine(){
+  const d=S.list.filter(it=>it.retry&&it.retry.ph==='done');
+  if(!d.length)return '';
+  const ok=d.filter(it=>it.retry.ok).length;
+  return `<div class="retry-res" id="retrySessionLine">解き直し：${d.length}回中 ${ok}回 正解</div>`;
+}
+function retryTotals(){
+  let n=0,ok=0,qs=0;const t={tf:[0,0],shuffle:[0,0],same:[0,0]};
+  Object.keys(store.rstats||{}).forEach(id=>{const s=store.rstats[id];n+=s.n||0;ok+=s.ok||0;if(s.n)qs++;
+    Object.keys(s.t||{}).forEach(k=>{if(t[k]){t[k][0]+=s.t[k][0];t[k][1]+=s.t[k][1];}});});
+  return {n,ok,qs,t,rate:n?Math.round(ok/n*100):0};
+}
+function retryStatsCard(compact){
+  const T=retryTotals();
+  let h=`<div class="card" id="retryStats"><h2>解き直しの成績</h2>`;
+  if(!T.n)return h+`<p class="small" id="retryStatsEmpty">まだ解き直しをしていません。間違えたあとに「もう一度解く」を押すと、ここに記録されます。</p></div>`;
+  h+=`<div class="rstat"><div><b id="retryRate">${T.rate}%</b>解き直し正解率</div><div><b id="retryCount">${T.ok}/${T.n}</b>正解／解き直し回数</div></div>`;
+  if(!compact){
+    const lab={tf:'○×',shuffle:'並べ替え',same:'同じ問題'};
+    h+=`<p class="small" style="margin-top:8px">形ごと：`+['tf','shuffle','same'].map(k=>`${lab[k]} ${T.t[k][1]}/${T.t[k][0]}`).join('　')+`　（${T.qs}問を解き直し）</p>`;
+  }
+  return h+`</div>`;
+}
+function retrySettingsCard(){
+  const c=store.rcfg;
+  const lab=[[1,'毎回'],[2,'2回に1回'],[3,'3回に1回']];
+  return `<div class="card" id="retrySet"><h2>解き直し設定</h2>
+<label class="opt"><input type="checkbox" id="optRetry" ${c.on?'checked':''} onchange="setRetryOn(this.checked)">間違えたあとの「解き直し」を使う</label>
+<p class="small" style="margin:4px 0">広告（今は仮の画面）を出す頻度：解き直しを始めるたびに数えます。広告が出ない回は、すぐ解き直しになります。</p>
+<div class="rset-freq${c.on?'':' off'}" id="rsetFreq">${lab.map(([v,t])=>`<label class="${c.freq===v?'on':''}"><input type="radio" name="rfreq" id="rfreq${v}" value="${v}" ${c.freq===v?'checked':''} onchange="setRetryFreq(${v})">${t}</label>`).join('')}</div></div>`;
+}
+function setRetryOn(v){store.rcfg.on=!!v;save();syncRetrySet();}
+function setRetryFreq(n){store.rcfg.freq=n;save();syncRetrySet();}
+function syncRetrySet(){
+  const c=store.rcfg,box=document.getElementById('rsetFreq');if(!box)return;
+  box.classList.toggle('off',!c.on);
+  box.querySelectorAll('label').forEach(l=>{const i=l.querySelector('input');l.classList.toggle('on',+i.value===c.freq);i.checked=(+i.value===c.freq);});
+}
+/* 解き直し機能：ここまで ===================================================== */
+
 function finish(){
   if(S.mode==='exam'){
     const un=S.list.filter(it=>!it.picked).length;
@@ -5715,6 +5957,7 @@ function finish(){
   rememberLastSession(S.list);S.done=true;sessionClear();
   const n=S.list.length,pct=Math.round(S.correct/n*100);
   let h=`<div class="card"><h2>${esc(S.title)} 結果</h2><div class="big">${S.correct} / ${n}</div><div style="text-align:center">正答率 ${pct}%</div>`;
+  h+=retrySessionLine();
   h+=`<button class="btn" onclick="goHome()">ホームに戻る</button>`;
   const wr=S.list.filter(it=>it.picked!==it.q.answer);
   if(wr.length)h+=`<button class="btn sec" onclick="retryList()">今回間違えた/未回答の${wr.length}問をもう一度</button>`;
