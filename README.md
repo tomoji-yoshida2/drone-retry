@@ -51,3 +51,5 @@
 
 - 操縦の図解を入れる前：`git checkout before-sticks -- index.html`
 - 操縦の図解入り：`git checkout after-sticks -- index.html`
+- 図解7種を入れる前：`git checkout before-diagrams7 -- index.html`
+- 図解7種入り：`git checkout after-diagrams7 -- index.html`
